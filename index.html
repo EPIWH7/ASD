@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дни Творения Земли | 5 января</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#E0F7FA',
+                            main: '#00BCD4',
+                            dark: '#006064',
+                            accent: '#FCD34D',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1', boxShadow: '0 0 20px rgba(34, 211, 238, 0.5)' },
+                            '50%': { opacity: '.8', boxShadow: '0 0 30px rgba(34, 211, 238, 0.8)' },
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.15)',
+                        'neon': '0 0 20px rgba(6, 182, 212, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #f0f9ff;
+        }
+
+        /* --- ФОН: ЖЕСТКО ЗАКРЕПЛЕН, НА ВЕСЬ ЭКРАН --- */
+        #fixed-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; 
+            
+            background-image: url('./image.jpg');
+            background-size: cover;      
+            background-position: center top; /* Центрируем верхнюю часть (небо/голова) */
+            background-repeat: no-repeat;
+        }
+
+        /* Небесно-голубой оверлей (фильтр) */
+        #fixed-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* Градиент от прозрачного к небесно-голубому, чтобы текст читался, но фон был "нежным" */
+            background: linear-gradient(to bottom, rgba(14, 165, 233, 0.2), rgba(2, 132, 199, 0.4)); 
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Более светлое стекло для нежного дизайна */
+        .glass-sky {
+            background: rgba(224, 242, 254, 0.6); /* Sky-100 с прозрачностью */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        .text-shadow-soft {
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .text-shadow-strong {
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased">
+
+    <!-- ФОНОВЫЕ СЛОИ -->
+    <div id="fixed-background"></div>
+    <div id="fixed-overlay"></div>
+
+    <!-- 1. HERO SECTION -->
+    <header class="relative min-h-screen flex items-center justify-center text-center px-4 overflow-hidden">
+        
+        <div class="relative z-10 max-w-5xl mx-auto space-y-6 p-6 mt-16 md:mt-0">
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight tracking-tight text-shadow-strong mb-8">
+                ДНИ ТВОРЕНИЯ<br>ЗЕМЛИ
+            </h1>
+            
+            <!-- Текстовый блок с подложкой для читаемости на любом фоне -->
+            <div class="max-w-4xl mx-auto space-y-6">
+                <p class="text-lg md:text-2xl text-white font-semibold leading-relaxed text-shadow-soft drop-shadow-md">
+                    Приглашаем вас на детскую каникулярную школу, в которой мы вместе с детьми 
+                    окунёмся в то время, когда Бог создавал нашу невероятно красивую планету и всё, что нас окружает! 🌈
+                </p>
+                
+                <p class="text-base md:text-xl text-blue-50 font-medium leading-relaxed drop-shadow-md">
+                    Мы пройдем весь процесс создания начиная с первого дня 🌫️ и до последнего, когда Сам Бог
+                    определил святой День покоя для всего Человечества!
+                </p>
+            </div>
+
+            <!-- Блок с датой и временем -->
+            <div class="py-8">
+                <div class="inline-block glass-sky px-8 py-4 rounded-3xl backdrop-blur-md border border-white/40 shadow-xl">
+                    <p class="text-2xl md:text-3xl font-extrabold text-blue-900 mb-1">
+                        05 января в 11.00
+                    </p>
+                    <div class="h-1 w-20 bg-cyan-400 mx-auto rounded-full my-2"></div>
+                    <p class="text-lg md:text-xl font-bold text-cyan-700 uppercase tracking-widest">
+                        Вход свободный
+                    </p>
+                </div>
+            </div>
+
+            <!-- Кнопка -->
+            <div class="pt-2 pb-10">
+                <a href="ВСТАВИТЬ_ССЫЛКУ_НА_ЯНДЕКС_ФОРМУ" target="_blank" class="group relative inline-flex items-center justify-center px-12 py-6 text-xl font-extrabold text-white transition-all duration-200 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full focus:outline-none focus:ring-4 focus:ring-cyan-300 hover:shadow-[0_0_40px_rgba(34,211,238,0.6)] hover:scale-105 active:scale-95 border-2 border-white/20">
+                    <span class="mr-3 drop-shadow-md">ЗАРЕГИСТРИРОВАТЬСЯ</span>
+                    <i data-lucide="external-link" class="w-6 h-6 group-hover:translate-x-1 transition-transform drop-shadow-md"></i>
+                    <div class="absolute inset-0 rounded-full ring-4 ring-white/30 group-hover:ring-white/50 animate-pulse-glow"></div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. ПРОГРАММА -->
+    <section class="py-24 px-4">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <h2 class="text-4xl md:text-5xl font-black text-center text-white mb-16 drop-shadow-xl uppercase">Программа мероприятия</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Левая колонка -->
+                <div class="relative group">
+                    <div class="relative bg-white/90 backdrop-blur-sm rounded-[2.5rem] p-10 shadow-2xl overflow-hidden border border-white/50">
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <span class="text-7xl font-black text-transparent bg-clip-text bg-gradient-to-br from-cyan-500 to-blue-600">05</span>
+                            <span class="text-2xl font-bold text-slate-400 uppercase tracking-[0.2em] mb-8">Января</span>
+                            
+                            <div class="flex items-center gap-3 bg-blue-50 px-8 py-4 rounded-2xl border border-blue-100">
+                                <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                                <span class="text-xl font-bold text-slate-700">Начало в 11:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка -->
+                <div class="space-y-6">
+                    <div class="glass p-8 rounded-3xl border-l-8 border-l-cyan-400 shadow-xl">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3 flex items-center gap-3">
+                            <div class="bg-cyan-100 p-2 rounded-lg"><i data-lucide="compass" class="text-cyan-600"></i></div>
+                            Увлекательное путешествие
+                        </h3>
+                        <p class="text-slate-600 text-lg">
+                            Вас ждёт путешествие, где каждый ребёнок познакомится с днями творения в игровой форме.
+                        </p>
+                    </div>
+
+                    <div class="glass p-8 rounded-3xl border-l-8 border-l-purple-400 shadow-xl">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-3">
+                            <div class="bg-purple-100 p-2 rounded-lg"><i data-lucide="gift" class="text-purple-600"></i></div>
+                            Каждому — Лэпбук!
+                        </h3>
+                        <p class="text-slate-600 mb-4 text-lg">
+                            На каждой из 7 станций дети будут:
+                        </p>
+                        <div class="flex gap-3 mb-4 flex-wrap">
+                            <span class="px-4 py-2 bg-white rounded-full text-sm font-bold text-slate-700 shadow-sm border border-slate-100">🎨 Рисовать</span>
+                            <span class="px-4 py-2 bg-white rounded-full text-sm font-bold text-slate-700 shadow-sm border border-slate-100">🎲 Играть</span>
+                            <span class="px-4 py-2 bg-white rounded-full text-sm font-bold text-slate-700 shadow-sm border border-slate-100">✂️ Лепить</span>
+                            <span class="px-4 py-2 bg-white rounded-full text-sm font-bold text-slate-700 shadow-sm border border-slate-100">🧱 Строить</span>
+                        </div>
+                        <p class="text-base font-bold text-purple-600 italic bg-purple-50 p-3 rounded-xl border border-purple-100">
+                            "В конце ребёнок соберёт полную картину создания мира!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ПОЧЕМУ СТОИТ ПРИЙТИ -->
+    <section class="py-24 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-black text-center text-white mb-6 drop-shadow-xl uppercase">Почему стоит прийти?</h2>
+            <p class="text-center text-blue-100 text-xl mb-16 drop-shadow-md font-medium">Подарите детям незабываемые эмоции</p>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Cards -->
+                <div class="group glass p-8 rounded-[2rem] shadow-xl text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-yellow-100 to-orange-100 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="smile" class="w-10 h-10 text-orange-500"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-slate-800">Праздничная атмосфера</h3>
+                </div>
+                
+                <div class="group glass-sky p-8 rounded-[2rem] shadow-xl text-center transition-all duration-300 hover:-translate-y-2 transform md:scale-105 z-10 border-2 border-white">
+                    <div class="w-20 h-20 mx-auto bg-white rounded-full flex items-center justify-center mb-6 shadow-inner">
+                        <i data-lucide="ticket" class="w-10 h-10 text-cyan-500"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-slate-800">Бесплатный вход</h3>
+                    <p class="text-slate-500 text-sm">Для всех желающих</p>
+                </div>
+                
+                <div class="group glass p-8 rounded-[2rem] shadow-xl text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-purple-100 to-pink-100 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="camera" class="w-10 h-10 text-purple-500"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-slate-800">Фотографии</h3>
+                </div>
+                
+                <div class="group glass p-8 rounded-[2rem] shadow-xl text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-green-100 to-emerald-100 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="utensils" class="w-10 h-10 text-green-600"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2 text-slate-800">Потрясающие угощения</h3>
+                    <p class="text-slate-500 text-sm">Дети приготовят сами!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. АДРЕС -->
+    <section class="py-24 px-4">
+        <div class="max-w-4xl mx-auto text-center relative z-10 mb-12">
+            <h2 class="text-4xl font-black text-white mb-10 drop-shadow-xl uppercase">Адрес и контакты</h2>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-6 mb-12">
+                <div class="glass px-10 py-8 rounded-3xl shadow-lg w-full md:w-auto hover:bg-white transition-colors">
+                    <div class="flex items-center justify-center gap-3 mb-2">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-cyan-600"></i>
+                        <span class="font-bold text-lg text-slate-800">Адрес</span>
+                    </div>
+                    <p class="text-slate-700 font-medium text-lg">Москва, Красноярская ул., 3, стр. 1</p>
+                    <p class="text-sm text-slate-500 mt-2 uppercase tracking-wide font-bold">Центральный вход</p>
+                </div>
+
+                <div class="glass px-10 py-8 rounded-3xl shadow-lg w-full md:w-auto hover:bg-white transition-colors">
+                    <div class="flex items-center justify-center gap-3 mb-2">
+                        <i data-lucide="phone" class="w-6 h-6 text-blue-600"></i>
+                        <span class="font-bold text-lg text-slate-800">Контакты</span>
+                    </div>
+                    <a href="tel:89262233722" class="text-slate-700 font-bold hover:text-blue-600 text-xl block">8 (926) 223-37-22</a>
+                    <p class="text-sm text-slate-500 mt-2 font-medium">Аристов Сергей</p>
+                </div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto text-[11px] text-slate-600 leading-relaxed glass p-6 rounded-2xl text-left border border-white/40">
+                <p class="font-bold mb-2 uppercase text-slate-800">Организатор мероприятия</p>
+                <p>Религиозная организация – Община Церкви Христиан – Адвентистов Седьмого Дня «Восточная» г. Москвы.</p>
+                <p class="mt-1">Регистрация в МИНЮСТЕ РФ. ОГРН: 1027739699877 (от 05.12.2002), ИНН: 7718158212, КПП: 771801001</p>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto h-[450px] bg-slate-200 rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/50 relative z-10">
+             <iframe 
+                src="https://yandex.ru/map-widget/v1/?text=Москва,+Красноярская+ул.,+3,+стр.+1&z=17" 
+                width="100%" 
+                height="100%" 
+                frameborder="0" 
+                class="absolute inset-0 w-full h-full"
+            ></iframe>
+        </div>
+    </section>
+
+    <!-- 5. ФИНАЛЬНЫЙ ПРИЗЫВ -->
+    <section class="py-32 px-4 relative">
+        <div class="max-w-3xl mx-auto relative z-10 text-center">
+            <div class="glass-sky rounded-[3rem] p-12 shadow-2xl border border-white">
+                <span class="bg-blue-100 text-blue-600 px-6 py-2 rounded-full text-sm font-bold tracking-wider mb-8 inline-block shadow-sm">КОЛИЧЕСТВО МЕСТ ОГРАНИЧЕНО</span>
+                <h2 class="text-4xl md:text-6xl font-black text-slate-800 mb-6">ЖДЕМ ВАС!</h2>
+                <p class="text-xl text-slate-600 mb-10 font-medium">Нажмите на кнопку ниже, чтобы записаться</p>
+
+                <!-- КНОПКА 2 -->
+                <a href="ВСТАВИТЬ_ССЫЛКУ_НА_ЯНДЕКС_ФОРМУ" target="_blank" class="w-full md:w-auto inline-flex items-center justify-center bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-white font-black py-6 px-16 rounded-2xl shadow-xl shadow-cyan-400/40 transform hover:-translate-y-1 active:scale-95 transition-all text-xl uppercase tracking-wider">
+                    <span class="mr-3">Записаться</span>
+                    <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                </a>
+                
+                <p class="text-center text-sm text-slate-400 mt-6 font-medium">
+                    Это бесплатно и займет 1 минуту
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900/80 text-slate-300 py-10 text-center text-sm backdrop-blur-md mt-10">
+        <div class="max-w-4xl mx-auto px-4">
+            <h4 class="font-bold text-white text-lg mb-2">Дни Творения Земли | 2025</h4>
+            <p class="opacity-60 text-xs">© 2025 Община Церкви Христиан – Адвентистов Седьмого Дня «Восточная»</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
